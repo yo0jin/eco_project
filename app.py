@@ -8,7 +8,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# 스트림릿 기본 상단 여백 및 헤더 숨김
 st.markdown("""
     <style>
         .block-container {
@@ -35,7 +34,13 @@ HTML_CODE = r"""<!DOCTYPE html>
     font-style: normal;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poor Story', cursive, sans-serif; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poor Story', cursive, sans-serif;
+  }
+
   body {
     background: #0f172a;
     color: #1e293b;
@@ -48,9 +53,12 @@ HTML_CODE = r"""<!DOCTYPE html>
 
   /* ===== 로그인 화면 ===== */
   #loginScreen {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
-    display: flex; justify-content: center; align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     z-index: 200;
   }
   #loginScreen .card {
@@ -70,9 +78,14 @@ HTML_CODE = r"""<!DOCTYPE html>
     margin-bottom: 12px;
     letter-spacing: -0.5px;
   }
-  #loginScreen p.sub { font-size: 20px; color: #475569; margin-bottom: 28px; }
+  #loginScreen p.sub {
+    font-size: 20px;
+    color: #475569;
+    margin-bottom: 28px;
+  }
   #loginScreen input {
-    width: 100%; max-width: 460px;
+    width: 100%;
+    max-width: 460px;
     padding: 15px 18px;
     margin-bottom: 14px;
     border: 2px solid #cbd5e1;
@@ -83,7 +96,8 @@ HTML_CODE = r"""<!DOCTYPE html>
   }
   #loginScreen input:focus { border-color: #10b981; }
   #loginScreen button {
-    width: 100%; max-width: 460px;
+    width: 100%;
+    max-width: 460px;
     padding: 16px;
     background: #10b981;
     color: #fff;
@@ -98,26 +112,49 @@ HTML_CODE = r"""<!DOCTYPE html>
 
   /* ===== 캐릭터 커스터마이징 ===== */
   #customScreen {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
-    display: none; justify-content: center; align-items: center;
+    display: none;
+    justify-content: center;
+    align-items: center;
     z-index: 190;
   }
   #customScreen .card {
-    background: #fff; padding: 36px 40px; border-radius: 26px;
+    background: #fff;
+    padding: 36px 40px;
+    border-radius: 26px;
     box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
-    max-width: 560px; width: 92%; text-align: center;
+    max-width: 560px;
+    width: 92%;
+    text-align: center;
   }
   #customScreen h2 { font-size: 32px; color: #065f46; margin-bottom: 18px; }
-  .color-row { display: flex; justify-content: center; gap: 12px; margin: 14px 0 22px; flex-wrap: wrap; }
+  .color-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0 22px;
+    flex-wrap: wrap;
+  }
   .swatch {
-    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
-    border: 3px solid transparent; transition: transform 0.15s;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s;
   }
   .swatch.active { border-color: #0f172a; transform: scale(1.12); }
   #customScreen .start-btn {
-    width: 100%; padding: 15px; background: #10b981; color: #fff;
-    border: none; border-radius: 14px; font-size: 22px; cursor: pointer;
+    width: 100%;
+    padding: 15px;
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 22px;
+    cursor: pointer;
   }
 
   /* ===== 게임 화면 ===== */
@@ -133,15 +170,21 @@ HTML_CODE = r"""<!DOCTYPE html>
 
   /* 상단 HUD */
   .hud {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; gap: 14px; flex-wrap: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 14px;
+    flex-wrap: nowrap;
   }
   .hud-panel {
     background: #ffffff;
     border-radius: 18px;
     padding: 12px 20px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-    display: flex; align-items: center; gap: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     white-space: nowrap;
   }
   #hudRoom { font-size: 24px; font-weight: bold; color: #065f46; }
@@ -154,7 +197,9 @@ HTML_CODE = r"""<!DOCTYPE html>
   }
   .gauge-label { font-size: 21px; font-weight: bold; color: #0f172a; }
   .hp-bar {
-    display: flex; align-items: center; gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .hp-cell {
     width: 34px;
@@ -169,16 +214,29 @@ HTML_CODE = r"""<!DOCTYPE html>
     border-color: #15803d;
     box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
   }
-  #hpText { font-size: 21px; font-weight: bold; color: #16a34a; min-width: 58px; text-align: right; }
+  #hpText {
+    font-size: 21px;
+    font-weight: bold;
+    color: #16a34a;
+    min-width: 58px;
+    text-align: right;
+  }
 
   .floor-tabs { display: flex; gap: 8px; }
   .floor-btn {
-    padding: 9px 14px; border-radius: 12px; border: 2px solid #cbd5e1;
-    background: #f8fafc; color: #334155; font-size: 18px; cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 18px;
+    cursor: pointer;
     font-weight: bold;
   }
   .floor-btn.active {
-    background: #dcfce7; border-color: #22c55e; color: #065f46;
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #065f46;
   }
 
   /* ===== 맵 컨테이너 ===== */
@@ -193,36 +251,43 @@ HTML_CODE = r"""<!DOCTYPE html>
     box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     user-select: none;
   }
-  .map-room {
-    position: absolute; inset: 0; display: none;
-  }
+  .map-room { position: absolute; inset: 0; display: none; }
   .map-room.active { display: block; }
 
-  /* 벽 / 바닥 */
   .wall {
-    position: absolute; top: 0; left: 0; right: 0; height: 48%;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 48%;
     border-bottom: 5px solid #475569;
   }
   .floor {
-    position: absolute; top: 48%; left: 0; right: 0; bottom: 0;
+    position: absolute;
+    top: 48%; left: 0; right: 0; bottom: 0;
   }
 
-  /* 문 / 오브젝트 공통 */
   .door, .obj {
     position: absolute;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     transition: transform 0.15s;
     text-align: center;
   }
-  .door:hover, .obj:hover { transform: translate(-50%, -50%) scale(1.06); }
   .door {
-    background: #fef3c7; border: 4px solid #92400e; border-radius: 14px 14px 0 0;
-    padding: 12px 18px; transform: translate(-50%, 0);
-    color: #451a03; font-weight: bold; font-size: 20px;
+    background: #fef3c7;
+    border: 4px solid #92400e;
+    border-radius: 14px 14px 0 0;
+    padding: 12px 18px;
+    transform: translate(-50%, 0);
+    color: #451a03;
+    font-weight: bold;
+    font-size: 20px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.12);
   }
   .door:hover { transform: translate(-50%, 0) scale(1.05); }
+  .obj:hover { transform: translate(-50%, -50%) scale(1.06); }
 
   .label-tag {
     background: rgba(255,255,255,0.92);
@@ -237,7 +302,8 @@ HTML_CODE = r"""<!DOCTYPE html>
   }
   .nav-btn {
     position: absolute;
-    background: #1e293b; color: #fff;
+    background: #1e293b;
+    color: #fff;
     border: 3px solid #f8fafc;
     border-radius: 14px;
     padding: 10px 20px;
@@ -250,17 +316,46 @@ HTML_CODE = r"""<!DOCTYPE html>
   }
   .nav-btn:hover { background: #334155; }
 
-  /* 퀘스트 배지 */
   .q-badge {
-    position: absolute; top: -12px; right: -12px;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: #f59e0b; color: #fff; border: 2px solid #fff;
-    font-size: 16px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center;
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #fff;
+    border: 2px solid #fff;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-shadow: 0 2px 6px rgba(0,0,0,0.25);
   }
   .q-badge.pending { background: #ec4899; }
   .q-badge.done { background: #16a34a; }
+
+  /* 교실 책상 */
+  .desk {
+    position: absolute;
+    width: 96px;
+    height: 44px;
+    background: #c28e5c;
+    border: 3px solid #78350f;
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .chair {
+    position: absolute;
+    width: 54px;
+    height: 22px;
+    background: #475569;
+    border-radius: 6px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
 
   /* 플레이어 */
   #player {
@@ -272,15 +367,20 @@ HTML_CODE = r"""<!DOCTYPE html>
     text-align: center;
   }
   #playerName {
-    font-size: 17px; font-weight: bold;
-    background: rgba(15,23,42,0.8); color: #fff;
-    padding: 2px 8px; border-radius: 8px; margin-bottom: 2px;
+    font-size: 17px;
+    font-weight: bold;
+    background: rgba(15,23,42,0.8);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 2px;
     display: inline-block;
   }
 
   /* ===== 퀘스트 모달 ===== */
   .modal-backdrop {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     background: rgba(15, 23, 42, 0.55);
     display: none;
     justify-content: center;
@@ -320,22 +420,44 @@ HTML_CODE = r"""<!DOCTYPE html>
   }
   .modal-btns { display: flex; gap: 12px; justify-content: center; }
   .btn-pink {
-    flex: 1; padding: 14px; border: none; border-radius: 14px;
-    background: #ec4899; color: #fff; font-size: 21px; font-weight: bold; cursor: pointer;
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: #ec4899;
+    color: #fff;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
   }
   .btn-pink:hover { background: #db2777; }
   .btn-light-pink {
-    flex: 1; padding: 14px; border: 2px solid #f9a8d4; border-radius: 14px;
-    background: #fce7f3; color: #9d174d; font-size: 21px; font-weight: bold; cursor: pointer;
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #f9a8d4;
+    border-radius: 14px;
+    background: #fce7f3;
+    color: #9d174d;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
   }
   .btn-light-pink:hover { background: #fbcfe8; }
 
-  /* 토스트 */
   #toast {
-    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
-    background: #0f172a; color: #fff; padding: 14px 26px; border-radius: 16px;
-    font-size: 20px; font-weight: bold; z-index: 300;
-    display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 26px;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 300;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
   }
 </style>
 </head>
@@ -352,7 +474,7 @@ HTML_CODE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ===== 캐릭터 꾸미기 화면 ===== -->
+<!-- ===== 캐릭터 커스터마이징 화면 ===== -->
 <div id="customScreen">
   <div class="card">
     <h2>캐릭터 옷 색깔을 골라주세요</h2>
@@ -403,22 +525,28 @@ HTML_CODE = r"""<!DOCTYPE html>
       </div>
       <div class="floor" style="background:#d6b082;"></div>
 
+      <!-- 책상/의자 -->
+      <div class="desk" style="left:36%; top:62%;"></div><div class="chair" style="left:36%; top:67%;"></div>
+      <div class="desk" style="left:64%; top:62%;"></div><div class="chair" style="left:64%; top:67%;"></div>
+      <div class="desk" style="left:36%; top:78%;"></div><div class="chair" style="left:36%; top:83%;"></div>
+      <div class="desk" style="left:64%; top:78%;"></div><div class="chair" style="left:64%; top:83%;"></div>
+
       <!-- 분리수거함 -->
-      <div class="obj" style="left:26%; top:64%; transform:translate(-50%,-50%);" onclick="event.stopPropagation(); openQuest('recycle', '분리수거 실천하기', '플라스틱, 캔/병, 종이, 일반 쓰레기를 알맞게 분리배출한 사진을 올려주세요.');">
-        <div style="display:flex; gap:8px;">
-          <div style="width:52px; height:64px; background:#2563eb; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold;">플라스틱</div>
-          <div style="width:52px; height:64px; background:#ca8a04; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold;">캔/병</div>
-          <div style="width:52px; height:64px; background:#16a34a; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold;">종이</div>
-          <div style="width:52px; height:64px; background:#475569; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:bold;">일반</div>
+      <div class="obj" style="left:15%; top:64%; transform:translate(-50%,-50%);" onclick="event.stopPropagation(); openQuest('recycle', '분리수거 실천하기', '플라스틱, 캔/병, 종이, 일반 쓰레기를 알맞게 분리배출한 사진을 올려주세요.');">
+        <div style="display:flex; gap:6px;">
+          <div style="width:46px; height:60px; background:#2563eb; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:bold;">플라</div>
+          <div style="width:46px; height:60px; background:#ca8a04; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:bold;">캔/병</div>
+          <div style="width:46px; height:60px; background:#16a34a; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:bold;">종이</div>
+          <div style="width:46px; height:60px; background:#475569; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:bold;">일반</div>
         </div>
         <div class="label-tag">분리수거함</div>
         <div class="q-badge" id="badge-recycle">1</div>
       </div>
 
       <!-- 이면지함 -->
-      <div class="obj" style="left:74%; top:64%; transform:translate(-50%,-50%);" onclick="event.stopPropagation(); openQuest('paper', '이면지 활용하기', '이면지함에 깨끗한 이면지를 모아둔 사진을 올려주세요.');">
-        <div style="width:92px; height:66px; background:#92400e; border-radius:10px; display:flex; align-items:center; justify-content:center;">
-          <div style="width:66px; height:42px; background:#fefce8; border-radius:4px;"></div>
+      <div class="obj" style="left:85%; top:64%; transform:translate(-50%,-50%);" onclick="event.stopPropagation(); openQuest('paper', '이면지 활용하기', '이면지함에 깨끗한 이면지를 모아둔 사진을 올려주세요.');">
+        <div style="width:88px; height:62px; background:#92400e; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <div style="width:62px; height:38px; background:#fefce8; border-radius:4px;"></div>
         </div>
         <div class="label-tag">이면지함</div>
         <div class="q-badge" id="badge-paper">2</div>
@@ -530,7 +658,7 @@ HTML_CODE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ===== 퀘스트 팝업창 ===== -->
+<!-- ===== 퀘스트 모달 ===== -->
 <div class="modal-backdrop" id="questModal">
   <div class="modal">
     <h3 id="qTitle">퀘스트 제목</h3>
